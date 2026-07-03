@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { registerUser, login, getMe } = require("../Controllers/usercontroller");
+const { registerUser, login, getMe } = require("../Controllers/authController.js");
 const protected = require("../middleware/auth.js");
 
 
