@@ -1,16 +1,20 @@
 const express = require("express");
 require("dotenv").config();
-
-const user = require("./Models/user");
-const connectDb = require("./config/db")
 const app = express();
+
+//db connection
+
+const connectDb = require("./config/db");
+connectDb();
+
+//Routes
 const userroute = require("./Routes/Userroute");
 const healthRoutes = require("./Routes/healthroute");
 const paraRouter = require("./Routes/pararoute");
-const port = process.env.PORT;
+const port = process.env.PORT; 
 
 
-connectDb();
+
 app.use(express.json());
 
 
@@ -31,6 +35,7 @@ app.use(paraRouter);
 //Query parameters
 
 app.use("/api",userroute);
+
 
 // app.post("/user", async (req,res)=>{
 //     const data = req.data;
