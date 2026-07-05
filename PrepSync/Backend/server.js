@@ -9,10 +9,10 @@ connectDb();
 
 //Routes
 const port = process.env.PORT; 
-const userroute = require("./Routes/Userroute");
+const userroute = require("./Routes/authRoutes");
 
 
-
+    
 app.get("/",(req,res)=>{
     res.send("HEllO");
 });
