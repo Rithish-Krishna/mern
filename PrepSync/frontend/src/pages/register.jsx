@@ -1,5 +1,9 @@
+//A React component is usually a function that returns JSX.
+
 function Register() {
-  return <h1>Register Page</h1>;
+  return <div>
+    
+  </div>;
 }
 
 export default Register;
