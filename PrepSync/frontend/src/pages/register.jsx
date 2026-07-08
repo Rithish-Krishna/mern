@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 //A React component is usually a function that returns JSX.
 
 //State = changing data stored inside component
@@ -10,7 +11,10 @@ function Register() {
   const [name, setname] = useState("");
   const handlesubmit = (e)=>{
     e.preventDefault();
-    console.log(email, name)
+    console.log(email, name, password)
+    setemail("");
+    setpassword("");
+    setname("");
   }
 return (
   <div>
@@ -30,7 +34,7 @@ return (
       </div>
       <button type="submit" onClick={handlesubmit}>Submit</button>
     </form>
-    <p>Already have an account? Login</p>
+    <p>Already have an account? <Link to="/login">Login</Link></p>
   </div>);
 }
 
