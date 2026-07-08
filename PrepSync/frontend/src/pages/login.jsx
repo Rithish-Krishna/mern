@@ -18,7 +18,7 @@ function Login() {
       Login
     </h2>
   
-      <form action="">
+       <form onSubmit={handlesubmit}>
         <div>
           <label htmlFor="email">EMAIL</label>
           <input type="email" name="" id="email" placeholder="Enter Your Email" value={email} onChange={(x)=>{setemail(x.target.value)}}/>

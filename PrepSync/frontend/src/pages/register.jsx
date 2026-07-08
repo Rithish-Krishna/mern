@@ -19,7 +19,7 @@ function Register() {
 return (
   <div>
     <h2>Register</h2>
-    <form action="">
+     <form onSubmit={handlesubmit}>
       <div>
         <label htmlFor="name">Name</label>
         <input type="text" name="" id="name" placeholder="Enter your name" value={name} onChange={(x)=>{setname(x.target.value)}}/>
