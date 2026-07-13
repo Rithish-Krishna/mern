@@ -16,7 +16,7 @@ const registerUser = async (req,res)=>{
     });
 
     if(exsistingUser){
-        return res.status(400).json({
+        return res.status(409).json({
             message:"Already LoggedIn"
         });
     }

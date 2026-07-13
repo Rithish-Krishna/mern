@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../api/axios";
 //A React component is usually a function that returns JSX.
 
 //State = changing data stored inside component
@@ -9,9 +10,24 @@ function Register() {
   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
   const [name, setname] = useState("");
-  const handlesubmit = (e)=>{
+  const handlesubmit = async (e)=>{
     e.preventDefault();
     console.log(email, name, password)
+    try{
+    const response = await api.post("/auth/register",{
+      name,
+      email,
+      password,
+    });
+    console.log(response.data);
+  }
+  catch(error){
+    if(error.response.status == 400){
+    console.log(error.response.data);}
+    else{
+      console.log(error.response.data);
+    }
+  }
     setemail("");
     setpassword("");
     setname("");
