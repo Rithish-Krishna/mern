@@ -21,7 +21,7 @@ function Register() {
     });
     console.log(response.data);
   }
-  catch(error){
+  catch(error){  
     if(error.response.status == 400){
     console.log(error.response.data);}
     else{

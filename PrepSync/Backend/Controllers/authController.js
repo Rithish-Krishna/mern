@@ -50,7 +50,7 @@ const login = async(req,res) =>{
     });
 
     if(!user){
-        return res.status(400).json({
+        return res.status(409).json({
             message:"Invalid Email"
         });
     }
@@ -58,7 +58,7 @@ const login = async(req,res) =>{
     const isUser = await bcrypt.compare(password,user.password);
 
     if(!isUser){
-        return res.status(400).json({
+        return res.status(410).json({
             message:"Invalid password"
         });
     }
