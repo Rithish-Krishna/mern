@@ -1,3 +1,5 @@
+//This file is written to view the data in the mongodb
+
 const mongoose = require("mongoose");
 const User = require("./Models/user");
 require("dotenv").config();

@@ -30,9 +30,15 @@ const registerUser = async (req,res)=>{
     });
 
     await user.save();
+    const token = jwt.sign(
+    { id: user._id },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }
+);
 
     return res.status(200).json({
-        message:"Successfully Created the User"
+        message:"Successfully Created the User",
+        token
     })
 }
 
